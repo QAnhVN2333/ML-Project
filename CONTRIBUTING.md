@@ -1,9 +1,10 @@
 # Hướng dẫn Phối hợp & Quy tắc Git (Nhóm 3 người)
 
 ## 1. Phân chia sở hữu file (Tránh sửa đè lên nhau)
-* **Bạn A:** Chịu trách nhiệm chính file `src/preprocessing.py` và `notebooks/01_eda_preprocessing.ipynb`, phần model `DecisionTree` trong `03_classification_models.ipynb`.
-* **Bạn B:** Chịu trách nhiệm chính file `src/dim_reduction.py`, `notebooks/02_dim_reduction_clustering.ipynb` (phần Giảm chiều), phần `LogisticRegression` trong `03` và toàn bộ `04_regression_conversion.ipynb`.
-* **Bạn C:** Chịu trách nhiệm chính file `src/clustering.py`, phần Phân cụm trong `02`, phần `SVM` trong `03` và tổng hợp bảng so sánh cuối cùng.
+* **Bạn A:** Chịu trách nhiệm chính `src/preprocessing.py`, `notebook/01_eda_preprocessing.ipynb` và `notebook/03a_decision_tree.ipynb`.
+* **Bạn B:** Chịu trách nhiệm chính `src/dim_reduction.py`, `notebook/02a_dim_reduction.ipynb`, `notebook/03b_logistic_regression.ipynb` và `notebook/04_regression_conversion.ipynb`.
+* **Bạn C:** Chịu trách nhiệm chính `src/clustering.py`, `notebook/02b_clustering.ipynb`, `notebook/03c_svm.ipynb` và tổng hợp bảng so sánh cuối cùng.
+* **Dùng chung:** `src/constants.py` và `src/evaluation.py` là hợp đồng chung; notebook tích hợp `02_dim_reduction_clustering.ipynb` và `03_classification_models.ipynb` do một thành viên được nhóm chỉ định cập nhật để tránh sửa đồng thời.
 
 ## 2. Quy trình làm việc với Git (Git Workflow)
 Tuyệt đối **KHÔNG push trực tiếp lên nhánh `main`**. Thực hiện theo các bước sau:
@@ -29,5 +30,5 @@ Tuyệt đối **KHÔNG push trực tiếp lên nhánh `main`**. Thực hiện t
 * File `.ipynb` lưu cả kết quả ảnh dưới dạng text JSON rất dài, nếu 2 người cùng sửa 1 file `.ipynb` sẽ cực kỳ khó merge.
 * **Quy tắc:** 
   * Các hàm xử lý chung viết vào thư mục `src/*.py`.
-  * Nếu chưa tới lượt tổng hợp, có thể tạo notebook tạm (ví dụ `03a_decision_tree.ipynb`, `03b_logistic.ipynb`, `03c_svm.ipynb`) rồi sau đó mới gộp bảng số liệu cuối cùng.
+  * Mỗi thành viên sửa notebook riêng trong thư mục `notebook/`, ví dụ `03a_decision_tree.ipynb`, `03b_logistic_regression.ipynb`, `03c_svm.ipynb`; sau đó người được chỉ định mới gộp bảng số liệu vào notebook tích hợp.
   * Nhớ **Clear All Outputs** trước khi commit nếu không cần giữ ảnh output bên trong notebook (ảnh đẹp đã được lưu tự động vào `reports/figures/`).
