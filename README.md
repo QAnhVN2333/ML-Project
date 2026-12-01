@@ -24,7 +24,31 @@ Yêu cầu Python >= 3.9. Cài đặt các thư viện cần thiết bằng lệ
 pip install -r requirements.txt
 ```
 
-## 4. Các kịch bản thực nghiệm
+## 4. Cấu trúc mã nguồn và notebook
+```text
+src/
+  constants.py
+  preprocessing.py
+  dim_reduction.py
+  clustering.py
+  evaluation.py
+notebook/
+  01_eda_preprocessing.ipynb
+  02a_dim_reduction.ipynb
+  02b_clustering.ipynb
+  03a_decision_tree.ipynb
+  03b_logistic_regression.ipynb
+  03c_svm.ipynb
+  04_regression_conversion.ipynb
+  midterm_submission.ipynb
+reports/
+  figures/
+  tables/
+```
+
+Thư mục notebook dùng tên `notebook/`, thống nhất với các hướng dẫn của repo. Các notebook riêng theo thành viên giúp hạn chế xung đột Git; notebook tổng hợp giữa kỳ chỉ dùng để chạy lại và đóng gói phạm vi giữa kỳ. Các module trong `src/` là khung API dùng chung; hàm nào có `NotImplementedError` cần được thành viên phụ trách hoàn thiện trước khi chạy thí nghiệm tương ứng. Hằng số và schema kết quả dùng chung nằm trong `src/constants.py`.
+
+## 5. Các kịch bản thực nghiệm
 Hệ thống thực nghiệm bám sát đề cương Bài toán Phân loại:
 1. **Tiền xử lý:** Loại bỏ cột định danh (`Unnamed: 0`, `id`), điền giá trị thiếu ở `Arrival Delay in Minutes` bằng trung vị (Median), One-Hot Encoding các biến phân loại và chuẩn hóa bằng `StandardScaler`.
 2. **Giảm chiều & Trực quan hóa:** So sánh **PCA** và **TruncatedSVD**, khảo sát 4–6 thành phần chính theo phương sai giải thích (Explained Variance), trực quan hóa từng cặp chiều và trích xuất tập dữ liệu giảm còn **1/3 số chiều ban đầu**.
