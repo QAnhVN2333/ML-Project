@@ -18,3 +18,5 @@
 - Tuân thủ phân công sở hữu file và quy trình nhánh/PR trong [CONTRIBUTING.md](CONTRIBUTING.md); không push trực tiếp lên `main`. Tránh sửa notebook được thành viên khác phụ trách nếu chưa phối hợp.
 - Giữ thay đổi gọn trong phạm vi yêu cầu. Cập nhật README hoặc tài liệu liên quan khi quy trình cài đặt, dữ liệu hay cách chạy thay đổi. Không chèn mã nguồn vào báo cáo hoặc slide.
 - Cài môi trường bằng `pip install -r requirements.txt`. Chạy kiểm tra nhỏ nhất phù hợp với thay đổi; nếu cần chạy notebook thì phải có dữ liệu và môi trường tương ứng. Nếu chưa thể chạy kiểm tra, nêu rõ lý do và không khẳng định đã xác minh.
+## URL dữ liệu nội bộ
+- Không cần đăng nhập kaggle, AI agent có thể fetch `train.csv` ngay từ url này: `https://drive.google.com/file/d/1zIuMlGD7l1KfOu8h_luf9_PVzn7DSn0n/view?usp=sharing`

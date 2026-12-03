@@ -1,18 +1,24 @@
-"""Preprocessing API templates shared by the project team."""
+"""Leakage-safe preprocessing helpers shared by the project team."""
 
+from numbers import Integral
 from pathlib import Path
 from typing import List, Tuple
 
 import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
 from sklearn.base import BaseEstimator
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+from .constants import ID_COLUMNS, N_SAMPLES, RANDOM_STATE, TARGET_COLUMN, TARGET_MAPPING
 
 
 def load_and_sample_data(
     data_path: Path,
-    n_samples: int = 15_000,
-    random_state: int = 42,
+    n_samples: int = N_SAMPLES,
+    random_state: int = RANDOM_STATE,
 ) -> pd.DataFrame:
     """Load the project CSV and return a reproducible stratified sample.
 
@@ -26,8 +32,29 @@ def load_and_sample_data(
         A DataFrame with ``n_samples`` sampled rows, including the original
         target column. No imputer, encoder, scaler, or reducer is fitted here.
     """
-    # TODO [Bạn A] [MIDTERM]: Đọc train.csv và lấy mẫu phân tầng theo satisfaction; giữ nguyên nhãn và chưa fit preprocessing.
-    raise NotImplementedError("TODO: load and stratified-sample the source data")
+    data = pd.read_csv(data_path)
+    if TARGET_COLUMN not in data.columns:
+        raise ValueError(f"Dataset must contain the target column {TARGET_COLUMN!r}.")
+    if not isinstance(n_samples, Integral) or isinstance(n_samples, bool) or n_samples <= 0:
+        raise ValueError("n_samples must be a positive integer.")
+    if n_samples > len(data):
+        raise ValueError(
+            f"Cannot sample {n_samples} rows from a dataset with {len(data)} rows."
+        )
+    if data[TARGET_COLUMN].isna().any():
+        raise ValueError(f"Target column {TARGET_COLUMN!r} contains missing values.")
+    if data[TARGET_COLUMN].nunique() < 2:
+        raise ValueError("Stratified sampling requires at least two target classes.")
+    if data[TARGET_COLUMN].value_counts().min() < 2:
+        raise ValueError("Each target class must contain at least two rows to stratify.")
+
+    sampled_data, _ = train_test_split(
+        data,
+        train_size=int(n_samples),
+        random_state=random_state,
+        stratify=data[TARGET_COLUMN],
+    )
+    return sampled_data
 
 
 def split_features_target(
@@ -44,15 +71,31 @@ def split_features_target(
         columns, and y is a Series encoded as 1 for satisfied and 0 for
         neutral or dissatisfied.
     """
-    # TODO [Bạn A] [MIDTERM]: Bỏ Unnamed: 0/id; mã hóa đúng hai nhãn thành 1/0 và bảo toàn thứ tự hàng.
-    raise NotImplementedError("TODO: separate features and encode the target")
+    if TARGET_COLUMN not in data.columns:
+        raise ValueError(f"Dataset must contain the target column {TARGET_COLUMN!r}.")
+    if data.empty:
+        raise ValueError("Cannot split features and target from an empty dataset.")
+    if data[TARGET_COLUMN].isna().any():
+        raise ValueError(f"Target column {TARGET_COLUMN!r} contains missing values.")
+
+    unknown_labels = set(data[TARGET_COLUMN].unique()) - set(TARGET_MAPPING)
+    if unknown_labels:
+        raise ValueError(
+            f"Unexpected labels in {TARGET_COLUMN!r}: {sorted(unknown_labels, key=str)}"
+        )
+
+    y = data[TARGET_COLUMN].map(TARGET_MAPPING).astype("int64")
+    X = data.drop(columns=[TARGET_COLUMN, *ID_COLUMNS], errors="ignore")
+    if X.shape[1] == 0:
+        raise ValueError("No feature columns remain after removing target and identifiers.")
+    return X, y
 
 
 def split_train_validation(
     X: pd.DataFrame,
     y: pd.Series,
     validation_size: float,
-    random_state: int = 42,
+    random_state: int = RANDOM_STATE,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
     """Split rows into train and validation partitions with stratification.
 
@@ -67,8 +110,23 @@ def split_train_validation(
         ``(X_train, X_validation, y_train, y_validation)``. All returned
         objects preserve the source feature columns and aligned indices.
     """
-    # TODO [Bạn A] [MIDTERM]: Dùng split phân tầng theo y; chia trước mọi thao tác fit để chống data leakage.
-    raise NotImplementedError("TODO: create a stratified train-validation split")
+    if not 0 < validation_size < 1:
+        raise ValueError("validation_size must be greater than 0 and less than 1.")
+    if X.empty:
+        raise ValueError("Cannot split an empty feature DataFrame.")
+    if len(X) != len(y) or not X.index.equals(y.index):
+        raise ValueError("X and y must have the same rows in the same index order.")
+    if y.isna().any():
+        raise ValueError("Target values must not be missing before splitting.")
+
+    X_train, X_validation, y_train, y_validation = train_test_split(
+        X,
+        y,
+        test_size=validation_size,
+        random_state=random_state,
+        stratify=y,
+    )
+    return X_train, X_validation, y_train, y_validation
 
 
 def get_feature_columns(
@@ -83,8 +141,13 @@ def get_feature_columns(
         ``(numeric_features, categorical_features)`` as column-name lists.
         The two lists must be disjoint and together cover every column in X.
     """
-    # TODO [Bạn A] [MIDTERM]: Phân loại cột số/category theo dtype và xác nhận không cột nào bị bỏ sót.
-    raise NotImplementedError("TODO: identify numeric and categorical columns")
+    if X.empty or X.shape[1] == 0:
+        raise ValueError("X must contain at least one row and one feature column.")
+
+    numeric_features = list(X.select_dtypes(include=["number"]).columns)
+    numeric_set = set(numeric_features)
+    categorical_features = [column for column in X.columns if column not in numeric_set]
+    return numeric_features, categorical_features
 
 
 def build_preprocessor(
@@ -103,8 +166,39 @@ def build_preprocessor(
         An **unfitted** sklearn ColumnTransformer. It must only be fitted on
         X_train, preferably as part of a Pipeline.
     """
-    # TODO [Bạn A] [MIDTERM]: Tạo transformer median-imputer + StandardScaler và categorical imputer + OneHotEncoder; tuyệt đối không fit tại đây.
-    raise NotImplementedError("TODO: build, but do not fit, the preprocessor")
+    if not numeric_features and not categorical_features:
+        raise ValueError("At least one numeric or categorical feature is required.")
+    if len(set(numeric_features)) != len(numeric_features):
+        raise ValueError("numeric_features must not contain duplicate columns.")
+    if len(set(categorical_features)) != len(categorical_features):
+        raise ValueError("categorical_features must not contain duplicate columns.")
+    overlap = set(numeric_features) & set(categorical_features)
+    if overlap:
+        raise ValueError(
+            f"Features cannot be both numeric and categorical: {sorted(overlap)}"
+        )
+
+    transformers = []
+    if numeric_features:
+        numeric_pipeline = Pipeline(
+            steps=[
+                ("imputer", SimpleImputer(strategy="median")),
+                ("scaler", StandardScaler()),
+            ]
+        )
+        transformers.append(("numeric", numeric_pipeline, numeric_features))
+    if categorical_features:
+        categorical_pipeline = Pipeline(
+            steps=[
+                ("imputer", SimpleImputer(strategy="most_frequent")),
+                ("encoder", OneHotEncoder(handle_unknown="ignore")),
+            ]
+        )
+        transformers.append(
+            ("categorical", categorical_pipeline, categorical_features)
+        )
+
+    return ColumnTransformer(transformers=transformers, remainder="drop")
 
 
 def build_supervised_pipeline(
@@ -122,8 +216,12 @@ def build_supervised_pipeline(
         An unfitted sklearn Pipeline. Calling fit on training rows fits both
         preprocessing and the estimator using training data only.
     """
-    # TODO [Bạn A] [MIDTERM]: Ghép preprocessor và estimator trong Pipeline để mọi bước fit chỉ thấy tập train.
-    raise NotImplementedError("TODO: compose preprocessing and estimator")
+    return Pipeline(
+        steps=[
+            ("preprocessor", preprocessor),
+            ("estimator", estimator),
+        ]
+    )
 
 
 def get_encoded_feature_count(
@@ -139,5 +237,4 @@ def get_encoded_feature_count(
         The integer number of columns after imputation, scaling, and
         one-hot encoding.
     """
-    # TODO [Bạn A] [MIDTERM]: Đếm feature sau encoding từ transformer đã fit trên train, dùng làm đầu vào tính số chiều 1/3.
-    raise NotImplementedError("TODO: count transformed feature columns")
+    return len(fitted_preprocessor.get_feature_names_out())
