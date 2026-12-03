@@ -3,9 +3,9 @@
 ## 1. Thành viên nhóm
 | Vai trò | Họ và tên | Mã sinh viên | Phần phụ trách chính |
 | :--- | :--- | :--- | :--- |
-| Trưởng nhóm (A) | [A] | [Mã SV A] | Tiền xử lý dữ liệu chung, Mô hình Nhóm 1 (Decision Tree), Tổng hợp Báo cáo & Slide |
-| Thành viên (B) | [B] | [Mã SV B] | Giảm chiều (PCA, TruncatedSVD), Mô hình Nhóm 2 (Logistic Regression), Chuyển đổi Hồi quy (2.4c) |
-| Thành viên (C) | [C] | [Mã SV C] | Phân cụm (K-Means, GMM), Mô hình Nhóm 3 (SVM) |
+| Trưởng nhóm | Ngô Quang Anh | 24001967 | Tiền xử lý dữ liệu chung, Mô hình Nhóm 1 (Decision Tree), Tổng hợp Báo cáo & Slide |
+| Thành viên | Mai Công | 24001981 | Giảm chiều (PCA, TruncatedSVD), Mô hình Nhóm 2 (Logistic Regression), Chuyển đổi Hồi quy (2.4c) |
+| Thành viên | Hoàng Gia Bảo | 24001976 | Phân cụm (K-Means, GMM), Mô hình Nhóm 3 (SVM) |
 
 ## 2. Nguồn dữ liệu và Cách thiết lập
 * **Tên bộ dữ liệu:** [Airline Passenger Satisfaction](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction)
