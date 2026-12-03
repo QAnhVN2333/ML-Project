@@ -4,7 +4,7 @@ from typing import Sequence, Tuple, Union
 
 import numpy as np
 import pandas as pd
-from scipy.sparse import spmatrix
+from scipy.sparse import issparse, spmatrix
 from sklearn.decomposition import PCA, TruncatedSVD
 
 Matrix = Union[np.ndarray, spmatrix]
@@ -24,6 +24,7 @@ def compute_one_third_components(n_features: int) -> int:
     if n_features < 1:
         raise ValueError("n_features must be a positive integer (>= 1).")
     return max(1, n_features // 3)
+
 
 def build_reducer(
     method: str,
@@ -97,6 +98,7 @@ def compare_explained_variance(
             )
 
     return pd.DataFrame(rows)
+
 
 def fit_reduce_train_validation(
     X_train: Matrix,

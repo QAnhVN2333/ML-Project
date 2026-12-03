@@ -1,0 +1,4 @@
+stage,task,model,data_variant,train_fraction,validation_fraction,accuracy,f1,roc_auc,mae,rmse,r2,silhouette,ari,fit_seconds,random_state
+MIDTERM,classification,DecisionTreeClassifier,pca_1_3,0.8,0.2,0.83,0.8051948051948052,0.827737556561086,,,,,,0.1709462630001326,42
+MIDTERM,classification,DecisionTreeClassifier,pca_1_3,0.7,0.3,0.8462222222222222,0.822655048692978,0.8434992458521869,,,,,,0.13854963999983738,42
+MIDTERM,classification,DecisionTreeClassifier,pca_1_3,0.6,0.4,0.8378333333333333,0.8130643611911623,0.8350113122171946,,,,,,0.11502748800012341,42
