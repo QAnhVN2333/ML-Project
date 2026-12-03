@@ -1,9 +1,9 @@
 # Hướng dẫn Phối hợp & Quy tắc Git (Nhóm 3 người)
 
 ## 1. Phân chia sở hữu file (Tránh sửa đè lên nhau)
-* **Bạn A:** Chịu trách nhiệm chính `src/preprocessing.py`, `notebook/01_eda_preprocessing.ipynb` và `notebook/03a_decision_tree.ipynb`.
-* **Bạn B:** Chịu trách nhiệm chính `src/dim_reduction.py`, `notebook/02a_dim_reduction.ipynb`, `notebook/03b_logistic_regression.ipynb` và `notebook/04_regression_conversion.ipynb`.
-* **Bạn C:** Chịu trách nhiệm chính `src/clustering.py`, `notebook/02b_clustering.ipynb`, `notebook/03c_svm.ipynb` và tổng hợp bảng so sánh cuối cùng.
+* **Ngô Quang Anh:** Chịu trách nhiệm chính `src/preprocessing.py`, `notebook/01_eda_preprocessing.ipynb` và `notebook/03a_decision_tree.ipynb`.
+* **Mai Công:** Chịu trách nhiệm chính `src/dim_reduction.py`, `notebook/02a_dim_reduction.ipynb`, `notebook/03b_logistic_regression.ipynb` và `notebook/04_regression_conversion.ipynb`.
+* **Hoàng Gia Bảo:** Chịu trách nhiệm chính `src/clustering.py`, `notebook/02b_clustering.ipynb`, `notebook/03c_svm.ipynb` và tổng hợp bảng so sánh cuối cùng.
 * **Dùng chung:** `src/constants.py` và `src/evaluation.py` là hợp đồng chung; notebook tích hợp `02_dim_reduction_clustering.ipynb` và `03_classification_models.ipynb` do một thành viên được nhóm chỉ định cập nhật để tránh sửa đồng thời.
 
 ## 2. Quy trình làm việc với Git (Git Workflow)

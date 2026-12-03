@@ -27,7 +27,7 @@ def fit_kmeans(
         ``(fitted_model, cluster_labels)`` where labels has shape
         ``(n_samples,)``. Ground-truth labels are not accepted as input.
     """
-    # TODO [Bạn C] [FINAL]: Fit K-Means trên X không chứa satisfaction; khảo sát số cụm và giữ random_state cố định.
+    # TODO [Hoàng Gia Bảo] [FINAL]: Fit K-Means trên X không chứa satisfaction; khảo sát số cụm và giữ random_state cố định.
     raise NotImplementedError("TODO: fit K-Means on unlabeled features")
 
 
@@ -48,7 +48,7 @@ def fit_gmm(
         ``(fitted_model, cluster_labels)`` where labels has shape
         ``(n_samples,)``. Ground-truth labels are not accepted as input.
     """
-    # TODO [Bạn C] [FINAL]: Fit GMM trên X không chứa satisfaction; chuyển sang biểu diễn phù hợp nếu sparse.
+    # TODO [Hoàng Gia Bảo] [FINAL]: Fit GMM trên X không chứa satisfaction; chuyển sang biểu diễn phù hợp nếu sparse.
     raise NotImplementedError("TODO: fit GMM on unlabeled features")
 
 
@@ -71,5 +71,5 @@ def evaluate_clustering(
         ``ari``. Silhouette is undefined for degenerate cluster assignments
         (one cluster or one cluster per sample); handle that case explicitly.
     """
-    # TODO [Bạn C] [FINAL]: Tính Silhouette trên X và ARI với y_true chỉ để đánh giá, không dùng nhãn khi fit phân cụm.
+    # TODO [Hoàng Gia Bảo] [FINAL]: Tính Silhouette trên X và ARI với y_true chỉ để đánh giá, không dùng nhãn khi fit phân cụm.
     raise NotImplementedError("TODO: calculate clustering evaluation metrics")
