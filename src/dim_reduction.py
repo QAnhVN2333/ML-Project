@@ -21,9 +21,9 @@ def compute_one_third_components(n_features: int) -> int:
         ``max(1, n_features // 3)``. Integer floor is used when the feature
         count is not divisible by three.
     """
-    # TODO [Bạn B] [MIDTERM]: Chuyển số feature sau mã hóa thành số thành phần floor(n_features / 3), tối thiểu 1.
-    raise NotImplementedError("TODO: calculate the one-third target dimension")
-
+    if n_features < 1:
+        raise ValueError("n_features must be a positive integer (>= 1).")
+    return max(1, n_features // 3)
 
 def build_reducer(
     method: str,
@@ -42,8 +42,12 @@ def build_reducer(
         An unfitted PCA or TruncatedSVD estimator. Fit it on training data
         only before transforming validation or test data.
     """
-    # TODO [Bạn B] [MIDTERM]: Khởi tạo PCA hoặc TruncatedSVD theo method; không fit tại hàm này.
-    raise NotImplementedError("TODO: create a dimensionality reducer")
+    name = method.strip().lower()
+    if name == "pca":
+        return PCA(n_components=n_components, random_state=random_state)
+    if name == "truncated_svd":
+        return TruncatedSVD(n_components=n_components, random_state=random_state)
+    raise ValueError(f"Unsupported method: {method!r}. Expected 'pca' or 'truncated_svd'.")
 
 
 def compare_explained_variance(
@@ -65,9 +69,34 @@ def compare_explained_variance(
         columns for component count, per-component explained variance, and
         cumulative explained variance.
     """
-    # TODO [Bạn B] [MIDTERM]: Fit từng reducer trên X_train, thu explained_variance_ratio_; ghi rõ PCA cần dense nếu đầu vào sparse.
-    raise NotImplementedError("TODO: compare explained variance on training data")
+    rows = []
+    X_dense = X_train.toarray() if issparse(X_train) else np.asarray(X_train)
 
+    for method in methods:
+        name = method.strip().lower()
+        X_fit = X_dense if name == "pca" else X_train
+
+        for n_comp in component_counts:
+            reducer = build_reducer(
+                method=method,
+                n_components=n_comp,
+                random_state=random_state,
+            )
+            reducer.fit(X_fit)
+            evr = np.asarray(reducer.explained_variance_ratio_, dtype=float)
+            cum_evr = np.cumsum(evr)
+
+            rows.append(
+                {
+                    "method": name,
+                    "n_components": n_comp,
+                    "requires_dense": name == "pca" and issparse(X_train),
+                    "explained_variance_ratio": evr.tolist(),
+                    "cumulative_explained_variance": float(cum_evr[-1]),
+                }
+            )
+
+    return pd.DataFrame(rows)
 
 def fit_reduce_train_validation(
     X_train: Matrix,
@@ -93,5 +122,20 @@ def fit_reduce_train_validation(
         transformed arrays have ``n_components`` columns. Only X_train is
         passed to fit.
     """
-    # TODO [Bạn B] [MIDTERM]: Fit reducer duy nhất trên X_train, transform riêng train/validation; không fit lại trên validation.
-    raise NotImplementedError("TODO: fit reducer on train and transform both splits")
+    name = method.strip().lower()
+    if name == "pca":
+        X_tr = X_train.toarray() if issparse(X_train) else np.asarray(X_train)
+        X_val = X_validation.toarray() if issparse(X_validation) else np.asarray(X_validation)
+    else:
+        X_tr = X_train
+        X_val = X_validation
+
+    reducer = build_reducer(
+        method=method,
+        n_components=n_components,
+        random_state=random_state,
+    )
+    X_train_reduced = np.asarray(reducer.fit_transform(X_tr))
+    X_validation_reduced = np.asarray(reducer.transform(X_val))
+
+    return reducer, X_train_reduced, X_validation_reduced
