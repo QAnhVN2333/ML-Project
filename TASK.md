@@ -19,6 +19,7 @@
 ## SPRINT 2: MỐC THI CUỐI KỲ (Sau ngày 06/12)
 - [ ] Thực hiện Phân cụm không giám sát: `K-Means` & `GMM` (**Hoàng Gia Bảo**)
 - [ ] Chạy Mô hình 3: `SVM` trên đủ 3 tỷ lệ và 2 dạng dữ liệu (**Hoàng Gia Bảo**)
-- [ ] Áp dụng Regularization giảm Overfit cho cả 3 mô hình (**Ngô Quang Anh, Mai Công, Hoàng Gia Bảo**)
+- [ ] Bổ sung `GaussianNB` (Naïve Bayes sinh, Nhóm 1) trên đủ 3 tỷ lệ và 2 dạng dữ liệu; đối chiếu sinh/phân biệt (**Ngô Quang Anh**)
+- [ ] Áp dụng Regularization giảm Overfit cho Decision Tree, Logistic Regression và SVM (**Ngô Quang Anh, Mai Công, Hoàng Gia Bảo**)
 - [ ] Thực hiện Mục 2.4(c): Chuyển đổi bài toán sang Hồi quy (`Linear Regression` & `KNN Regressor`) (**Mai Công**)
 - [ ] Nâng cấp Báo cáo lên đủ 15–20 trang + Cập nhật Slide + Nộp bản Final

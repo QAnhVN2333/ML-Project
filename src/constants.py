@@ -16,6 +16,12 @@ TABLES_DIR = Path("reports/tables")
 
 TARGET_COLUMN = "satisfaction"
 ID_COLUMNS: Tuple[str, ...] = ("Unnamed: 0", "id")
+DESCRIPTIVE_NUMERIC_COLUMNS: Tuple[str, ...] = (
+    "Age",
+    "Flight Distance",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes",
+)
 TARGET_MAPPING: Dict[str, int] = {
     "neutral or dissatisfied": 0,
     "satisfied": 1,

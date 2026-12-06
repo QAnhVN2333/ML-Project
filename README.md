@@ -3,7 +3,7 @@
 ## 1. Thành viên nhóm
 | Vai trò | Họ và tên | Mã sinh viên | Phần phụ trách chính |
 | :--- | :--- | :--- | :--- |
-| Trưởng nhóm | Ngô Quang Anh | 24001967 | Tiền xử lý dữ liệu chung, Mô hình Nhóm 1 (Decision Tree), Tổng hợp Báo cáo & Slide |
+| Trưởng nhóm | Ngô Quang Anh | 24001967 | Tiền xử lý dữ liệu chung, Mô hình Nhóm 1 (Decision Tree, Gaussian Naïve Bayes), Tổng hợp Báo cáo & Slide |
 | Thành viên | Mai Công | 24001981 | Giảm chiều (PCA, TruncatedSVD), Mô hình Nhóm 2 (Logistic Regression), Chuyển đổi Hồi quy (2.4c) |
 | Thành viên | Hoàng Gia Bảo | 24001976 | Phân cụm (K-Means, GMM), Mô hình Nhóm 3 (SVM) |
 
@@ -53,8 +53,8 @@ Hệ thống thực nghiệm bám sát đề cương Bài toán Phân loại:
 1. **Tiền xử lý:** Loại bỏ cột định danh (`Unnamed: 0`, `id`), điền giá trị thiếu ở `Arrival Delay in Minutes` bằng trung vị (Median), One-Hot Encoding các biến phân loại và chuẩn hóa bằng `StandardScaler`.
 2. **Giảm chiều & Trực quan hóa:** So sánh **PCA** và **TruncatedSVD**, khảo sát 4–6 thành phần chính theo phương sai giải thích (Explained Variance), trực quan hóa từng cặp chiều và trích xuất tập dữ liệu giảm còn **1/3 số chiều ban đầu**.
 3. **Phân cụm không giám sát:** Bỏ cột nhãn, chạy **K-Means** và **GMM**, đối chiếu cụm với nhãn thực tế bằng Silhouette Score và Adjusted Rand Index (ARI).
-4. **Phân loại (Classification):** Chạy 3 mô hình đại diện từ 3 nhóm (**Decision Tree**, **Logistic Regression**, **SVM**) trên:
+4. **Phân loại (Classification):** Chạy **Decision Tree** (Nhóm 1), **Logistic Regression** (Nhóm 2) và **SVM** (Nhóm 3); bổ sung **Gaussian Naïve Bayes** (Nhóm 1, đại diện cách tiếp cận sinh) trong sprint cuối. So sánh các mô hình trên:
    * Dữ liệu gốc vs. Dữ liệu đã giảm 1/3 số chiều.
    * 3 tỷ lệ chia Train:Validation gồm `4:1` (80:20), `7:3` (70:30), `6:4` (60:40).
-   * Đánh giá Overfitting và áp dụng Regularization.
+   * Đánh giá Overfitting, áp dụng Regularization và đối chiếu cách tiếp cận sinh/phân biệt.
 5. **Chuyển đổi sang Hồi quy (Mục 2.4c):** Sử dụng xác suất dự đoán (`predict_proba`) từ mô hình Logistic Regression làm nhãn liên tục mới, huấn luyện và so sánh 02 mô hình hồi quy (Linear Regression, KNN Regressor) trên dữ liệu gốc và dữ liệu giảm 1/3 chiều.
